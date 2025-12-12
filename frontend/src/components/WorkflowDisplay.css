@@ -1,0 +1,438 @@
+.workflow-display {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.workflow-empty {
+    padding: var(--spacing-2xl);
+}
+
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-2xl);
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: var(--spacing-lg);
+    opacity: 0.5;
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-secondary);
+}
+
+.empty-state p {
+    color: var(--text-muted);
+}
+
+/* Phase Progress */
+.phase-progress h3 {
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.25rem;
+}
+
+.phases {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.phase-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    flex: 1;
+}
+
+.phase-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: var(--bg-tertiary);
+    border: 3px solid var(--border);
+    transition: all var(--transition-base);
+}
+
+.phase-item.active .phase-icon {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-color: var(--primary);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.phase-item.completed .phase-icon {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.phase-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.phase-item.active .phase-label {
+    color: var(--primary-light);
+}
+
+.phase-item.completed .phase-label {
+    color: var(--success);
+}
+
+.phase-connector {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    transition: all var(--transition-base);
+}
+
+.phase-connector.active,
+.phase-connector.completed {
+    background: var(--success);
+}
+
+/* Requirements */
+.requirements-card h3,
+.tasks-card h3,
+.code-card h3,
+.tests-card h3 {
+    margin-bottom: var(--spacing-lg);
+    font-size: 1.25rem;
+}
+
+.requirements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.requirement-section h4 {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.requirement-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.requirement-section li {
+    padding: var(--spacing-xs) 0;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    padding-left: var(--spacing-md);
+    position: relative;
+}
+
+.requirement-section li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--primary);
+}
+
+/* Tasks */
+.tasks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.task-item {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-lg);
+    transition: all var(--transition-base);
+}
+
+.task-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.task-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+.task-type-badge {
+    font-size: 0.7rem;
+}
+
+.badge-frontend {
+    background: rgba(139, 92, 246, 0.1);
+    color: #a78bfa;
+    border-color: #a78bfa;
+}
+
+.badge-backend {
+    background: rgba(6, 182, 212, 0.1);
+    color: #22d3ee;
+    border-color: #22d3ee;
+}
+
+.badge-database {
+    background: rgba(245, 158, 11, 0.1);
+    color: #fbbf24;
+    border-color: #fbbf24;
+}
+
+.badge-testing {
+    background: rgba(16, 185, 129, 0.1);
+    color: #34d399;
+    border-color: #34d399;
+}
+
+.task-hours {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.task-item h4 {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-primary);
+}
+
+.task-item>p {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+    line-height: 1.5;
+}
+
+.task-criteria {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.task-criteria strong {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    color: var(--text-secondary);
+}
+
+.task-criteria ul {
+    list-style: none;
+    padding: 0;
+}
+
+.task-criteria li {
+    padding: 0.25rem 0;
+    padding-left: var(--spacing-md);
+    position: relative;
+}
+
+.task-criteria li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--success);
+}
+
+/* Code Files */
+.code-files {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.code-file {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.code-file summary {
+    padding: var(--spacing-md);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-weight: 600;
+    transition: all var(--transition-fast);
+    user-select: none;
+}
+
+.code-file summary:hover {
+    background: var(--bg-tertiary);
+}
+
+.file-type-icon {
+    font-size: 1.25rem;
+}
+
+.filename {
+    flex: 1;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.875rem;
+}
+
+.language-badge {
+    font-size: 0.7rem;
+    padding: 0.25rem 0.5rem;
+    background: var(--bg-tertiary);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+}
+
+.code-content {
+    border-top: 1px solid var(--border);
+}
+
+.code-description {
+    padding: var(--spacing-md);
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.code-content pre {
+    margin: 0;
+    padding: var(--spacing-lg);
+    overflow-x: auto;
+    background: var(--bg-primary);
+}
+
+.code-content code {
+    font-family: 'Fira Code', monospace;
+    font-size: 0.8rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+}
+
+/* Test Results */
+.test-summary {
+    display: flex;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-lg);
+    background: var(--bg-primary);
+    border-radius: var(--radius-md);
+}
+
+.test-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.test-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.test-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.test-item:hover {
+    border-color: var(--primary);
+}
+
+.test-item.passed {
+    border-left: 3px solid var(--success);
+}
+
+.test-item.failed {
+    border-left: 3px solid var(--error);
+}
+
+.test-status-icon {
+    font-size: 1.25rem;
+}
+
+.test-details {
+    flex: 1;
+}
+
+.test-name {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.test-error {
+    font-size: 0.75rem;
+    color: var(--error);
+    margin-top: 0.25rem;
+    font-family: 'Fira Code', monospace;
+}
+
+.test-duration {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: 'Fira Code', monospace;
+}
+
+@media (max-width: 768px) {
+    .phases {
+        flex-direction: column;
+    }
+
+    .phase-connector {
+        width: 3px;
+        height: 20px;
+    }
+
+    .requirements-grid,
+    .tasks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .test-summary {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+}
