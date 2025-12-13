@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { UserStory, WorkflowState } from './types';
 import { UserStoryInput } from './components/UserStoryInput';
 import { WorkflowDisplay } from './components/WorkflowDisplay';

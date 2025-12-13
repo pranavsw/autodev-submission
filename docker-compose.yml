@@ -1,5 +1,5 @@
 # Docker Compose file for full-stack app (frontend + backend)
-version: '3.8'
+
 services:
   backend:
     build:
@@ -8,19 +8,17 @@ services:
       - "3001:3001"
     environment:
       - PORT=3001
-    volumes:
-      - ./backend:/app
+
     restart: unless-stopped
 
   frontend:
     build:
       context: ./frontend
     ports:
-      - "5173:5173"
+      - "5173:80"
     environment:
       - VITE_API_URL=http://localhost:3001
-    volumes:
-      - ./frontend:/app
+
     depends_on:
       - backend
     restart: unless-stopped
